@@ -14,7 +14,7 @@ from functools import lru_cache
 import json
 from pathlib import Path
 
-from runtime import setup
+from replay.runtime import setup
 
 setup()
 
@@ -25,15 +25,15 @@ import torch
 import torchvision.transforms.functional as tf
 from tqdm import tqdm
 
-from arguments.settings import restore
-from utils.image_utils import (
+from replay.settings import restore
+from replay.utils.image_utils import (
     compute_pair_flow_metrics,
     estimate_flow_raft,
     load_raft_model,
     psnr,
     safe_mean,
 )
-from utils.loss_utils import ssim
+from replay.utils.loss_utils import ssim
 
 
 def metric_to_float(x):

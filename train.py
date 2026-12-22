@@ -6,10 +6,10 @@ import shutil
 import subprocess
 import sys
 
-from runtime import configure_training, setup
-from arguments.settings import configure, unpack
-from instances import index_instances, stage
-from viewer import options as viewer_options, preview
+from replay.runtime import configure_training, setup
+from replay.settings import configure, unpack
+from replay.instances import index_instances, stage
+from replay.viewer import options as viewer_options, preview
 
 
 def inventory(source):
@@ -98,10 +98,10 @@ def main():
             path.write_text(json.dumps(run, indent=2))
         configure_training(options.temporal_material_enabled)
         if options.temporal_material_enabled:
-            from training import long as trainer
+            from replay.training import long as trainer
         else:
-            from training import short as trainer
-        from utils.general_utils import safe_state
+            from replay.training import short as trainer
+        from replay.utils.general_utils import safe_state
 
         trainer.setup_seed(6666)
         # Initialize system state (RNG)
@@ -115,7 +115,7 @@ def main():
         gc.collect()
         torch.cuda.empty_cache()
         subprocess.run(
-            [sys.executable, "-m", "training.layers", str(output)],
+            [sys.executable, "-m", "replay.training.layers", str(output)],
             cwd=Path(__file__).resolve().parent,
             check=True,
         )

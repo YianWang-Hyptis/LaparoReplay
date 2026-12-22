@@ -1,5 +1,5 @@
 import copy
-from scene.codec import pack_camera, shared_input_memo
+from replay.scene.codec import pack_camera, shared_input_memo
 import numpy as np
 from PIL import Image
 

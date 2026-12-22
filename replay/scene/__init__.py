@@ -10,8 +10,8 @@
 #
 
 import os
-from scene.dataset_readers import readEndoNeRFInfo
-from scene.flexible_deform_model import GaussianModel
+from replay.scene.dataset_readers import readEndoNeRFInfo
+from replay.scene.flexible_deform_model import GaussianModel
 
 
 class Scene:

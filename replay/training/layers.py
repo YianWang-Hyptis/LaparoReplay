@@ -9,9 +9,9 @@ import numpy as np
 import torch
 import torch.nn.functional as F
 
-from instances import binary
-from replay import Base, Replay, Support, Tracks, project, splat, show, W, H
-from training.tracks import Tracker, ranges
+from replay.instances import binary
+from replay.api import Base, Replay, Support, Tracks, project, splat, show, W, H
+from replay.training.tracks import Tracker, ranges
 
 
 def observation(inp, k, labels):

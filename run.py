@@ -3,7 +3,7 @@ import hashlib
 from pathlib import Path
 import subprocess
 import sys
-from viewer import options as viewer_options
+from replay.viewer import options as viewer_options
 
 
 def main():

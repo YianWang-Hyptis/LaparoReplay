@@ -12,8 +12,8 @@
 import math
 import torch
 from diff_gaussian_rasterization import GaussianRasterizationSettings, GaussianRasterizer
-from scene.flexible_deform_model import GaussianModel
-from utils.sh_utils import eval_sh
+from replay.scene.flexible_deform_model import GaussianModel
+from replay.utils.sh_utils import eval_sh
 
 
 def _validate_gaussian_mask(mask, num_gaussians, device):

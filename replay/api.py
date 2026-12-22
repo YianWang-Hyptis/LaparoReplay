@@ -7,14 +7,14 @@ from threading import RLock
 from argparse import Namespace
 from pathlib import Path
 import numpy as np
-from runtime import setup
+from replay.runtime import setup
 
 setup()
 import torch
 from torch import nn
 import torch.nn.functional as F
-from utils.graphics_utils import getProjectionMatrix2
-from scene.temporal_material_model import GaussianModel
+from replay.utils.graphics_utils import getProjectionMatrix2
+from replay.scene.temporal_material_model import GaussianModel
 from diff_gaussian_rasterization import GaussianRasterizationSettings, GaussianRasterizer
 
 W, H = 640, 512

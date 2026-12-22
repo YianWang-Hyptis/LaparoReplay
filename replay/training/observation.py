@@ -1,6 +1,6 @@
 import torch
 import torch.nn.functional as F
-from training import fine_rate as clock
+from replay.training import fine_rate as clock
 
 TRAIN_MODEL, TRAIN_KEYS = (None, None)
 ACTIVE, PENDING = False, None

@@ -3,8 +3,8 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 from tqdm import tqdm
-from scene.cameras import Camera
-from utils.graphics_utils import focal2fov
+from replay.scene.cameras import Camera
+from replay.utils.graphics_utils import focal2fov
 import glob
 from torchvision import transforms as T
 import torch

@@ -1,7 +1,7 @@
 from typing import Dict, Sequence
 import torch
 from tqdm import tqdm
-from gaussian_renderer import render_flow as render
+from replay.renderer import render_flow as render
 from .motion_config import MotionAnalysisConfig
 
 

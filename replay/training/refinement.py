@@ -1,8 +1,8 @@
 import math
 
 import torch
-from training.structure import masked_dssim
-from utils.loss_utils import TV_loss
+from replay.training.structure import masked_dssim
+from replay.utils.loss_utils import TV_loss
 
 MATERIAL_MODE = "rgb_opacity"
 VISIBLE_L1_WEIGHT = 1.5

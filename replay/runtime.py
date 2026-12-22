@@ -2,7 +2,7 @@ import os
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 
 
 def setup():
@@ -24,8 +24,8 @@ def configure_training(memory):
     import diff_gaussian_rasterization as raster
     import laparo_fixedpoint
 
-    from scene.endo_loader import EndoNeRF_Dataset
-    from scene.storage import install
+    from replay.scene.endo_loader import EndoNeRF_Dataset
+    from replay.scene.storage import install
 
     # Only long-sequence fitting uses the fixed-point backward pass.
     if os.environ["CUBLAS_WORKSPACE_CONFIG"] != ":4096:8":

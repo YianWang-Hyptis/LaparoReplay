@@ -1,7 +1,7 @@
 from concurrent.futures import ThreadPoolExecutor
 import cv2 as cv
 import numpy as np
-from instances import NAME, binary
+from replay.instances import NAME, binary
 
 W, H = 640, 512
 

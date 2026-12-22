@@ -3,7 +3,7 @@ import json
 from pathlib import Path
 import torch
 from torch import nn
-from scene.flexible_deform_model import GaussianModel as BaseGaussianModel
+from replay.scene.flexible_deform_model import GaussianModel as BaseGaussianModel
 
 BASIS_COUNT, BASIS_SIGMA = (17, 0.15)
 FILENAME = "temporal_material.pth"

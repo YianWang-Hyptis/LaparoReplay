@@ -5,7 +5,7 @@ from shutil import copyfile
 from setuptools import setup
 from torch.utils.cpp_extension import BuildExtension, CUDAExtension
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 DEPS = ROOT / "submodules"
 KNN = DEPS / "simple-knn"
 RASTER = DEPS / "depth-diff-gaussian-rasterization"
@@ -50,7 +50,7 @@ def build():
                 extra_compile_args={"nvcc": ["-include=cfloat"]},
             ),
             rasterizer("diff_gaussian_rasterization._C", RASTER / "cuda_rasterizer"),
-            rasterizer("laparo_fixedpoint", ROOT / "fixedpoint"),
+            rasterizer("laparo_fixedpoint", ROOT / "replay/cuda"),
         ],
         cmdclass={"build_ext": BuildExtension},
     )

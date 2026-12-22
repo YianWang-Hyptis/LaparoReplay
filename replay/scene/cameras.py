@@ -12,7 +12,7 @@
 import torch
 from torch import nn
 import numpy as np
-from utils.graphics_utils import getWorld2View2, getProjectionMatrix, getProjectionMatrix2
+from replay.utils.graphics_utils import getWorld2View2, getProjectionMatrix, getProjectionMatrix2
 
 
 class Camera(nn.Module):

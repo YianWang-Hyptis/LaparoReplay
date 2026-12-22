@@ -4,29 +4,29 @@ import numpy as np
 import torch
 import torch.nn.functional as F
 from tqdm import tqdm
-from gaussian_renderer import render_flow as render
-from viewer import tick
-from memory.window_scheduler import build_temporal_windows
-from memory.reliable_static_memory import (
+from replay.renderer import render_flow as render
+from replay.viewer import tick
+from replay.memory.window_scheduler import build_temporal_windows
+from replay.memory.reliable_static_memory import (
     ReliableStaticMemoryBank,
     ReliableStaticMemoryConfig,
     STATUS_CONFIRMED,
 )
-from memory.historical_replay import HistoricalReplayManager
-from memory.window_static_analysis import compute_window_filter_only_labels
-from motion import MotionAnalysisConfig
-from scene import Scene
-from scene.temporal_material_model import GaussianModel
-from training.observation import (
+from replay.memory.historical_replay import HistoricalReplayManager
+from replay.memory.window_static_analysis import compute_window_filter_only_labels
+from replay.motion import MotionAnalysisConfig
+from replay.scene import Scene
+from replay.scene.temporal_material_model import GaussianModel
+from replay.training.observation import (
     update_stage1_lr,
     after_native_step,
     finish_stage1,
     register_train_cameras,
     collect as collect_train_support,
 )
-from utils.image_utils import psnr
-from utils.loss_utils import l1_loss
-from utils.runtime_monitor import RuntimeMonitor, update_runtime_stats
+from replay.utils.image_utils import psnr
+from replay.utils.loss_utils import l1_loss
+from replay.utils.runtime_monitor import RuntimeMonitor, update_runtime_stats
 
 
 def _ensure_1d_counter(counter, target_size, device):
@@ -487,7 +487,7 @@ def fit_windows(dataset, opt, pipe, gaussians, scene, args):
                     old_ids = gaussians.get_memory_id.detach().clone()
                     gaussians.densify(densify_threshold, scene.cameras_extent)
                     if current_window_index >= len(windows) - 2:
-                        from training.evidence import align_evidence
+                        from replay.training.evidence import align_evidence
 
                         device = old_ids.device
                         seen = _ensure_1d_counter(
@@ -886,7 +886,7 @@ def fit_windows(dataset, opt, pipe, gaussians, scene, args):
                         if alpha_neg_soft_mask.any():
                             alpha_neg_soft_applied_mask = alpha_neg_soft_mask & ~prune_mask
                             if alpha_neg_soft_applied_mask.any():
-                                from training.attenuation import apply as targeted_opacity_write
+                                from replay.training.attenuation import apply as targeted_opacity_write
 
                                 targeted_opacity_write(
                                     gaussians._opacity,
@@ -967,7 +967,7 @@ def refine_sequence(dataset, opt, pipe, gaussians, scene, args):
     print(f"  source_ply: {source_ply}")
     gaussians.load_ply(source_ply)
     gaussians.load_model(source_iter_dir)
-    from training import refinement
+    from replay.training import refinement
 
     refinement.configure_optimizer(opt, args)
     _scale_optimizer_lrs(opt, float(args.memory_balanced_finetune_lr_scale))
@@ -1066,7 +1066,7 @@ def training(dataset, hyper, opt, pipe, args):
     runtime_monitor.start()
     try:
         scene = Scene(dataset, gaussians)
-        from training.initialization import initialize
+        from replay.training.initialization import initialize
 
         initialize(gaussians._coefs)
         tick(0, gaussians, "Initialization")

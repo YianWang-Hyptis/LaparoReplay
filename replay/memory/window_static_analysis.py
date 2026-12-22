@@ -1,7 +1,7 @@
 from __future__ import annotations
 from typing import Dict, Sequence
 import torch
-from motion import (
+from replay.motion import (
     MotionAnalysisConfig,
     classify_gaussian_motion,
     compute_gaussian_reliability,

@@ -11,10 +11,10 @@
 
 import os
 from typing import NamedTuple
-from utils.graphics_utils import getWorld2View2
+from replay.utils.graphics_utils import getWorld2View2
 import numpy as np
 from plyfile import PlyData, PlyElement
-from utils.graphics_utils import BasicPointCloud
+from replay.utils.graphics_utils import BasicPointCloud
 
 
 class SceneInfo(NamedTuple):
@@ -76,7 +76,7 @@ def storePly(path, xyz, rgb):
 
 
 def readEndoNeRFInfo(datadir):
-    from scene.endo_loader import EndoNeRF_Dataset
+    from replay.scene.endo_loader import EndoNeRF_Dataset
 
     dataset = EndoNeRF_Dataset(datadir=datadir)
     # Load training and video cameras.

@@ -12,15 +12,15 @@ import numpy as np
 import random
 import torch
 from random import randint
-from utils.loss_utils import l1_loss
-from training.structure import masked_dssim
-from gaussian_renderer import render_flow as render
-from viewer import tick
-from scene import Scene
-from scene.flexible_deform_model import GaussianModel
+from replay.utils.loss_utils import l1_loss
+from replay.training.structure import masked_dssim
+from replay.renderer import render_flow as render
+from replay.viewer import tick
+from replay.scene import Scene
+from replay.scene.flexible_deform_model import GaussianModel
 from tqdm import tqdm
-from utils.image_utils import psnr
-from utils.runtime_monitor import RuntimeMonitor, update_runtime_stats
+from replay.utils.image_utils import psnr
+from replay.utils.runtime_monitor import RuntimeMonitor, update_runtime_stats
 
 
 def scene_reconstruction(dataset, opt, pipe, gaussians, scene, mask_ssim_weight):

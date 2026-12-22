@@ -3,7 +3,7 @@ from bisect import bisect_left
 from dataclasses import dataclass
 from typing import List, Sequence
 import torch
-from arguments.settings import window_ranges
+from replay.settings import window_ranges
 
 
 def camera_time_to_float(value) -> float:

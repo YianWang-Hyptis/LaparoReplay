@@ -9,7 +9,7 @@
 # For inquiries contact  george.drettakis@inria.fr
 #
 
-from runtime import setup
+from replay.runtime import setup
 
 setup()
 import imageio.v2 as imageio
@@ -19,11 +19,11 @@ from replay import Replay
 from pathlib import Path
 from tqdm import tqdm
 import torchvision
-from utils.general_utils import safe_state
+from replay.utils.general_utils import safe_state
 from argparse import ArgumentParser
 from time import perf_counter
 import cv2
-from utils.runtime_monitor import RuntimeMonitor, update_runtime_stats
+from replay.utils.runtime_monitor import RuntimeMonitor, update_runtime_stats
 
 
 def write_depth(path, tensor):
@@ -76,7 +76,7 @@ def render_set(model_path, name, iteration, views, scene):
 
 @torch.no_grad()
 def render_sets(dataset, iteration, options):
-    from scene.endo_loader import EndoNeRF_Dataset
+    from replay.scene.endo_loader import EndoNeRF_Dataset
 
     cameras = EndoNeRF_Dataset(datadir=dataset.source_path)
     scene = Replay(dataset.model_path)
@@ -91,9 +91,9 @@ def render_sets(dataset, iteration, options):
 
 
 def main():
-    from arguments.settings import restore
-    from scene.storage import install
-    from scene.endo_loader import EndoNeRF_Dataset
+    from replay.settings import restore
+    from replay.scene.storage import install
+    from replay.scene.endo_loader import EndoNeRF_Dataset
 
     # Set up command line argument parser
     parser = ArgumentParser(description="Render the test set and full video")

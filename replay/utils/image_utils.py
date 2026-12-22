@@ -45,9 +45,9 @@ def _strip_module_prefix(state_dict):
 
 
 def load_raft_model(
-    raft_root=str(Path(__file__).resolve().parents[1] / "submodules" / "RAFT"),
+    raft_root=str(Path(__file__).resolve().parents[2] / "submodules" / "RAFT"),
     checkpoint_path=str(
-        Path(__file__).resolve().parents[1]
+        Path(__file__).resolve().parents[2]
         / "submodules"
         / "RAFT"
         / "pretrained"
@@ -57,16 +57,11 @@ def load_raft_model(
     small=False,
     dropout=0.0,
 ):
-    import utils
-
     core = Path(raft_root).resolve() / "core"
     if not (core / "raft.py").is_file():
         raise FileNotFoundError(f"Missing RAFT source: {core}. Initialize the Git submodules.")
-    # RAFT imports utils.utils alongside our own utils package.
     if str(core) not in sys.path:
-        sys.path.append(str(core))
-    if str(core / "utils") not in utils.__path__:
-        utils.__path__.append(str(core / "utils"))
+        sys.path.insert(0, str(core))
     from raft import RAFT
     from utils.utils import InputPadder
 
