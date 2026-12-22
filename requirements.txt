@@ -1,0 +1,13 @@
+numpy==2.2.6
+scipy==1.15.3
+torch==2.10.0
+torchvision==0.25.0
+imageio==2.37.0
+imageio-ffmpeg==0.6.0
+Pillow==12.1.1
+opencv-python==4.13.0.92
+lpips==0.1.4
+tqdm==4.67.3
+plyfile==1.1
+setuptools==80.10.2
+ninja

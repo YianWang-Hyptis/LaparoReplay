@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>LaparoReplay · Training viewer</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --ink: #e5eff1;
+        --dim: #93a9b4;
+        --edge: #29404b;
+        --ac: #5de2c7;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        background: #091218;
+        color: var(--ink);
+        font:
+          14px/1.55 system-ui,
+          "PingFang SC",
+          sans-serif;
+        margin: 0;
+      }
+      main {
+        max-width: 1320px;
+        width: 94%;
+        margin: 20px auto;
+      }
+      header,
+      .row,
+      footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+      header {
+        margin-bottom: 18px;
+      }
+      h1 {
+        font-size: 21px;
+        letter-spacing: -0.6px;
+        margin: 0;
+        font-weight: 620;
+      }
+      h1 span {
+        font-size: 14px;
+        color: var(--dim);
+        font-weight: 400;
+        margin-left: 14px;
+        letter-spacing: 0.5px;
+      }
+      #badge {
+        color: var(--ac);
+        font-size: 13px;
+        background: #10322f;
+        border-radius: 16px;
+        padding: 4px 13px;
+      }
+      section {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 320px;
+        gap: 18px;
+        align-items: start;
+      }
+      figure,
+      aside {
+        margin: 0;
+        border: 1px solid var(--edge);
+        background: #101e27;
+        border-radius: 16px;
+        overflow: hidden;
+      }
+      #stage {
+        position: relative;
+        background: #060b10;
+      }
+      canvas {
+        display: block;
+        width: 100%;
+        height: auto;
+        max-height: calc(100vh - 196px);
+        object-fit: contain;
+        cursor: grab;
+        touch-action: none;
+      }
+      canvas:active {
+        cursor: grabbing;
+      }
+      .tag {
+        position: absolute;
+        top: 12px;
+        left: 12px;
+        color: #ecf6fb;
+        background: #0a161fba;
+        padding: 4px 10px;
+        font-size: 12px;
+        border-radius: 6px;
+        pointer-events: none;
+      }
+      #notice {
+        position: absolute;
+        bottom: 14px;
+        left: 50%;
+        transform: translateX(-50%);
+        max-width: 95%;
+        background: #101d28da;
+        padding: 5px 12px;
+        border-radius: 7px;
+        color: #ffdaa7;
+        pointer-events: none;
+      }
+      #notice:empty {
+        display: none;
+      }
+      figcaption {
+        padding: 12px 15px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      button {
+        cursor: pointer;
+        background: #142935;
+        color: var(--ink);
+        font: inherit;
+        padding: 5px 12px;
+        border: 1px solid #38515d;
+        border-radius: 8px;
+      }
+      button:hover {
+        border-color: var(--ac);
+      }
+      button.active {
+        background: #1a4844;
+        border-color: #358875;
+        color: #8ff6df;
+      }
+      button:disabled {
+        opacity: 0.45;
+        cursor: auto;
+      }
+      #reset {
+        margin-left: auto;
+      }
+      article {
+        padding: 18px;
+      }
+      article + article {
+        border-top: 1px solid var(--edge);
+      }
+      h2 {
+        font-size: 14px;
+        font-weight: 550;
+        margin: 0 0 8px;
+      }
+      small,
+      footer {
+        color: var(--dim);
+        font-size: 12px;
+      }
+      output,
+      strong {
+        font-variant-numeric: tabular-nums;
+      }
+      output {
+        color: var(--ac);
+      }
+      progress,
+      input {
+        width: 100%;
+        accent-color: var(--ac);
+        margin: 10px 0;
+      }
+      progress {
+        height: 6px;
+        border-radius: 4px;
+        overflow: hidden;
+      }
+      input {
+        cursor: pointer;
+      }
+      input:disabled {
+        cursor: auto;
+      }
+      #count {
+        display: block;
+        font-size: 31px;
+        letter-spacing: -1.15px;
+        font-weight: 500;
+      }
+      #spark {
+        width: 100%;
+        height: 50px;
+        margin-top: 6px;
+      }
+      footer {
+        flex-wrap: wrap;
+        margin-top: 14px;
+      }
+      #follow {
+        font-size: 12px;
+        padding: 4px 8px;
+      }
+      @media (max-width: 860px) {
+        section {
+          grid-template-columns: 1fr;
+        }
+        canvas {
+          max-height: none;
+        }
+        header h1 span {
+          display: none;
+        }
+        aside {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+        }
+        article {
+          padding: 12px;
+        }
+      }
+      @media (max-width: 520px) {
+        aside {
+          display: block;
+        }
+        figcaption button {
+          font-size: 12px;
+          padding: 5px 8px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>LaparoReplay<span>Reconstruction</span></h1>
+        <span id="badge">Connecting</span>
+      </header>
+      <section>
+        <figure>
+          <div id="stage">
+            <canvas id="surface" width="960" height="768"></canvas
+            ><span class="tag" id="label">Waiting for the initial point cloud</span>
+            <div id="notice" role="status"></div>
+          </div>
+          <figcaption>
+            <button id="points">Points</button><button id="field" class="active">Gaussians</button
+            ><button id="reset">Reset view</button><button id="expand">Fullscreen</button>
+          </figcaption>
+        </figure>
+        <aside>
+          <article>
+            <div class="row">
+              <h2 id="phase">Training progress</h2>
+              <output id="progress">—</output>
+            </div>
+            <progress id="meter" value="0"></progress>
+            <div class="row"><small>Gaussians</small><small id="loss"></small></div>
+            <strong id="count">—</strong>
+            <svg id="spark" viewBox="0 0 280 50" aria-label="Gaussian count by window" hidden>
+              <path id="fill" fill="#164744" />
+              <path id="line" fill="none" stroke="#5de2c7" stroke-width="2" />
+            </svg>
+            <small id="windows"></small>
+          </article>
+          <article>
+            <div class="row">
+              <h2>Iteration</h2>
+              <output id="step">—</output>
+            </div>
+            <input
+              type="range"
+              id="iteration"
+              min="0"
+              max="0"
+              value="0"
+              aria-label="Iteration"
+              disabled
+            />
+            <div class="row">
+              <button id="start">Initial</button><button id="play">Play</button
+              ><button id="follow" class="active">Follow live</button>
+            </div>
+          </article>
+          <article>
+            <div class="row">
+              <h2>Video time</h2>
+              <output id="time">—</output>
+            </div>
+            <input
+              id="frame"
+              type="range"
+              min="0"
+              max="0"
+              value="0"
+              aria-label="Video time"
+              disabled
+            />
+            <small id="hint">Waiting for camera parameters</small>
+          </article>
+          <article>
+            <small
+              >Drag to orbit, scroll to zoom, Shift-drag to pan. Double-click to reset.<br />The
+              preview uses base colors. Use the renderer for evaluation.</small
+            >
+          </article>
+        </aside>
+      </section>
+      <footer><span id="status"></span><span>Local preview · Read only</span></footer>
+    </main>
+    <script src="/app.js"></script>
+  </body>
+</html>
