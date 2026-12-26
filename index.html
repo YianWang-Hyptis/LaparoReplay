@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Making Hidden Anatomy Reviewable: De-occluded Replay of Laparoscopic Procedures</title>
+  <meta name="description" content="See how we recreate the view behind surgical tools. Compare the original video and the recreated view in six examples of laparoscopic surgery.">
+  <meta name="theme-color" content="#0a202b">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="site.js"></script>
+</head>
+<body id="top">
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="paper-icon" viewBox="0 0 24 24"><path d="M13.7 2.5H6a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8.8zM13 3v6h6M8 13h8m-8 4h6"/></symbol>
+    <symbol id="data-icon" viewBox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="8.5" ry="3.3"/><path d="M3.5 5.5v13c0 4.4 17 4.4 17 0v-13M3.5 12c0 4.4 17 4.4 17 0"/></symbol>
+    <symbol id="replay-icon" viewBox="0 0 24 24"><path d="M4 8a9 9 0 1 1-.4 7.1M4 3v5h5"/><path d="M10 8.7v6.6l5.4-3.3z" fill="currentColor" stroke-linejoin="round"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path d="M6 4.5a1 1 0 0 1 1.5-.85l12 7.5a1 1 0 0 1 0 1.7l-12 7.5A1 1 0 0 1 6 19.5Z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="3.5"/></symbol>
+    <symbol id="mute" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3ZM16 9l6 6m0-6-6 6"/></symbol>
+    <symbol id="sound" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3Zm13-1a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></symbol>
+    <symbol id="shrink" viewBox="0 0 24 24"><path d="M9 3v6H3m18 0h-6V3M3 15h6v6m6 0v-6h6"/></symbol>
+    <symbol id="split" viewBox="0 0 24 24"><path d="M8.5 7.5 4 12l4.5 4.5m7-9L20 12l-4.5 4.5" stroke-width="2.2"/></symbol>
+    <symbol id="outside" viewBox="0 0 20 20"><path d="M5 15 15 5M5 5h10v10"/></symbol>
+  </svg>
+  <main>
+    <div class="masthead">
+      <video id="field" width="1920" height="640" aria-hidden="true" tabindex="-1" muted loop playsinline disablepictureinpicture disableremoteplayback preload="none" poster="assets/field.jpg" src="assets/field.mp4"></video>
+      <div class="heading">
+        <h1>Making Hidden Anatomy <em>Reviewable</em><span class="punct">:</span>
+          <span class="subtitle">De-occluded Replay of Laparoscopic Procedures</span>
+        </h1>
+        <div class="authors" aria-label="Authors">
+          <div>
+            <span>Jianzhe Gao<sup>1,†</sup></span>
+            <span>Yian Wang<sup>2,†</sup></span>
+            <span>Yue Hou<sup>2</sup></span>
+            <span>Liulei Li<sup>1</sup></span>
+            <span>Yujia Wang<sup>3</sup></span>
+          </div>
+          <div>
+            <span>Xiankai Lu<sup>2,*</sup></span>
+            <span>Haozhen Ren<sup>4,*</sup></span>
+            <span>Jinglin Wang<sup>4,*</sup></span>
+            <span>Wenguan Wang<sup>1,*</sup></span>
+          </div>
+        </div>
+        <div class="affiliations" aria-label="Affiliations">
+          <div>
+            <span title="The State Key Lab of Brain-Machine Intelligence, Zhejiang University, Hangzhou 310058, Zhejiang, China"><sup>1</sup>Zhejiang University</span>
+            <span title="School of Software, Shandong University, Jinan 250101, Shandong, China"><sup>2</sup>Shandong University</span>
+          </div>
+          <div>
+            <span title="Zhejiang Sci-Tech University, Hangzhou 310018, Zhejiang, China"><sup>3</sup>Zhejiang Sci-Tech University</span>
+            <span title="Division of Hepatobiliary and Transplantation Surgery, Department of General Surgery, Nanjing Drum Tower Hospital, Affiliated Hospital of Medical School, Nanjing University, Nanjing 210008, Jiangsu, China"><sup>4</sup>Nanjing University</span>
+          </div>
+        </div>
+        <div class="notes"><span><sup>†</sup>These authors contributed equally.</span><span><sup>*</sup>Corresponding authors.</span></div>
+        <div class="actions" role="group" aria-label="Project resources">
+          <a class="btn" href="abstract.html" aria-label="Paper" title="Read the abstract"><svg class="icon" aria-hidden="true"><use href="#paper-icon"/></svg>Paper</a>
+          <a class="btn" href="https://laparoreplay.com/" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#replay-icon"/></svg>LaparoReplay<svg class="icon outgoing" aria-hidden="true"><use href="#outside"/></svg></a>
+          <a class="btn" href="https://laparostream.com/" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#data-icon"/></svg>LaparoStream<svg class="icon outgoing" aria-hidden="true"><use href="#outside"/></svg></a>
+        </div>
+      </div>
+    </div>
+    <div class="content showcase">
+      <section class="demo" aria-labelledby="demo-heading">
+        <div class="bar"><h2 id="demo-heading">Overview</h2></div>
+        <div class="player overview" data-label="Overview">
+          <div class="media">
+            <video src="assets/demo_1225.mp4" poster="assets/demo_1225.jpg" width="1920" height="1080" muted loop playsinline controls preload="metadata" aria-label="Overview with English narration and captions"></video>
+          </div>
+          <div class="caption" aria-hidden="true"></div>
+          <div class="controls">
+            <button class="toggle" type="button" aria-label="Play"><svg class="icon" aria-hidden="true"><use href="#play"/></svg><svg class="icon" aria-hidden="true"><use href="#pause"/></svg></button>
+            <button class="audio" type="button" aria-label="Unmute narration"><svg class="icon" aria-hidden="true"><use href="#mute"/></svg><svg class="icon" aria-hidden="true"><use href="#sound"/></svg></button>
+            <span class="time position" aria-hidden="true">0:00</span>
+            <input class="progress" type="range" step="0.01" min="0" max="160.30" value="0" aria-label="Video time">
+            <span class="time duration" aria-hidden="true">2:40</span>
+            <button class="expand" type="button" aria-label="Enter full screen"><svg class="icon" aria-hidden="true"><use href="#expand"/></svg><svg class="icon" aria-hidden="true"><use href="#shrink"/></svg></button>
+          </div>
+        </div>
+      </section>
+      <section id="replays" aria-labelledby="interactive">
+        <div class="bar">
+          <h2 id="interactive">Revealing Hidden Anatomy</h2>
+
+        </div>
+        <div class="cases">
+          <article class="case" aria-labelledby="case-1">
+            <h3 id="case-1">Hilar dissection</h3>
+            <div class="player pair" data-label="Hilar dissection">
+              <div class="media">
+                <video src="assets/cases/hilar.mp4" poster="assets/cases/hilar.jpg" width="1280" height="512" muted loop playsinline controls preload="none" disablepictureinpicture disableremoteplayback aria-label="Hilar dissection, original video and recreated view"></video>
+                <canvas width="640" height="512" aria-hidden="true"></canvas>
+                <div class="divider" role="slider" tabindex="0" aria-label="Hilar dissection, percentage of original video shown" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="50% original video, 50% recreated view">
+                  <span class="original tag" aria-hidden="true">Original video</span>
+                  <span class="replay tag" aria-hidden="true">Recreated view</span>
+                  <span class="line" aria-hidden="true"><span class="handle"><svg class="icon" aria-hidden="true"><use href="#split"/></svg></span></span>
+                </div>
+              </div>
+              <div class="controls">
+                <button class="toggle" type="button" aria-label="Play"><svg class="icon" aria-hidden="true"><use href="#play"/></svg><svg class="icon" aria-hidden="true"><use href="#pause"/></svg></button>
+                <span class="time position" aria-hidden="true">0:00</span>
+                <input class="progress" type="range" step="0.01" min="0" max="5" value="0" aria-label="Video time">
+                <span class="time duration" aria-hidden="true">0:05</span>
+                <button class="expand" type="button" aria-label="Enter full screen"><svg class="icon" aria-hidden="true"><use href="#expand"/></svg><svg class="icon" aria-hidden="true"><use href="#shrink"/></svg></button>
+              </div>
+            </div>
+          </article>
+          <article class="case" aria-labelledby="case-2">
+            <h3 id="case-2" title="Perihepatic ligament dissection"><span>Perihepatic </span>ligament dissection</h3>
+            <div class="player pair" data-label="Perihepatic ligament dissection">
+              <div class="media">
+                <video src="assets/cases/ligament.mp4" poster="assets/cases/ligament.jpg" width="1280" height="512" muted loop playsinline controls preload="none" disablepictureinpicture disableremoteplayback aria-label="Perihepatic ligament dissection, original video and recreated view"></video>
+                <canvas width="640" height="512" aria-hidden="true"></canvas>
+                <div class="divider" role="slider" tabindex="0" aria-label="Perihepatic ligament dissection, percentage of original video shown" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="50% original video, 50% recreated view">
+                  <span class="original tag" aria-hidden="true">Original video</span>
+                  <span class="replay tag" aria-hidden="true">Recreated view</span>
+                  <span class="line" aria-hidden="true"><span class="handle"><svg class="icon" aria-hidden="true"><use href="#split"/></svg></span></span>
+                </div>
+              </div>
+              <div class="controls">
+                <button class="toggle" type="button" aria-label="Play"><svg class="icon" aria-hidden="true"><use href="#play"/></svg><svg class="icon" aria-hidden="true"><use href="#pause"/></svg></button>
+                <span class="time position" aria-hidden="true">0:00</span>
+                <input class="progress" type="range" step="0.01" min="0" max="5" value="0" aria-label="Video time">
+                <span class="time duration" aria-hidden="true">0:05</span>
+                <button class="expand" type="button" aria-label="Enter full screen"><svg class="icon" aria-hidden="true"><use href="#expand"/></svg><svg class="icon" aria-hidden="true"><use href="#shrink"/></svg></button>
+              </div>
+            </div>
+          </article>
+          <article class="case" aria-labelledby="case-3">
+            <h3 id="case-3">Gallbladder removal</h3>
+            <div class="player pair" data-label="Gallbladder removal">
+              <div class="media">
+                <video src="assets/cases/gallbladder.mp4" poster="assets/cases/gallbladder.jpg" width="1280" height="512" muted loop playsinline controls preload="none" disablepictureinpicture disableremoteplayback aria-label="Gallbladder removal, original video and recreated view"></video>
+                <canvas width="640" height="512" aria-hidden="true"></canvas>
+                <div class="divider" role="slider" tabindex="0" aria-label="Gallbladder removal, percentage of original video shown" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="50% original video, 50% recreated view">
+                  <span class="original tag" aria-hidden="true">Original video</span>
+                  <span class="replay tag" aria-hidden="true">Recreated view</span>
+                  <span class="line" aria-hidden="true"><span class="handle"><svg class="icon" aria-hidden="true"><use href="#split"/></svg></span></span>
+                </div>
+              </div>
+              <div class="controls">
+                <button class="toggle" type="button" aria-label="Play"><svg class="icon" aria-hidden="true"><use href="#play"/></svg><svg class="icon" aria-hidden="true"><use href="#pause"/></svg></button>
+                <span class="time position" aria-hidden="true">0:00</span>
+                <input class="progress" type="range" step="0.01" min="0" max="5" value="0" aria-label="Video time">
+                <span class="time duration" aria-hidden="true">0:05</span>
+                <button class="expand" type="button" aria-label="Enter full screen"><svg class="icon" aria-hidden="true"><use href="#expand"/></svg><svg class="icon" aria-hidden="true"><use href="#shrink"/></svg></button>
+              </div>
+            </div>
+          </article>
+          <article class="case" aria-labelledby="case-4">
+            <h3 id="case-4">Liver transection</h3>
+            <div class="player pair" data-split="60" data-label="Liver transection">
+              <div class="media">
+                <video src="assets/cases/transection.mp4" poster="assets/cases/transection.jpg" width="1280" height="512" muted loop playsinline controls preload="none" disablepictureinpicture disableremoteplayback aria-label="Liver transection, original video and recreated view"></video>
+                <canvas width="640" height="512" aria-hidden="true"></canvas>
+                <div class="divider" role="slider" tabindex="0" aria-label="Liver transection, percentage of original video shown" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="50% original video, 50% recreated view">
+                  <span class="original tag" aria-hidden="true">Original video</span>
+                  <span class="replay tag" aria-hidden="true">Recreated view</span>
+                  <span class="line" aria-hidden="true"><span class="handle"><svg class="icon" aria-hidden="true"><use href="#split"/></svg></span></span>
+                </div>
+              </div>
+              <div class="controls">
+                <button class="toggle" type="button" aria-label="Play"><svg class="icon" aria-hidden="true"><use href="#play"/></svg><svg class="icon" aria-hidden="true"><use href="#pause"/></svg></button>
+                <span class="time position" aria-hidden="true">0:00</span>
+                <input class="progress" type="range" step="0.01" min="0" max="5" value="0" aria-label="Video time">
+                <span class="time duration" aria-hidden="true">0:05</span>
+                <button class="expand" type="button" aria-label="Enter full screen"><svg class="icon" aria-hidden="true"><use href="#expand"/></svg><svg class="icon" aria-hidden="true"><use href="#shrink"/></svg></button>
+              </div>
+            </div>
+          </article>
+          <article class="case" aria-labelledby="case-5">
+            <h3 id="case-5">Resection line marking</h3>
+            <div class="player pair" data-label="Resection line marking">
+              <div class="media">
+                <video src="assets/cases/marking.mp4" poster="assets/cases/marking.jpg" width="1280" height="512" muted loop playsinline controls preload="none" disablepictureinpicture disableremoteplayback aria-label="Resection line marking, original video and recreated view"></video>
+                <canvas width="640" height="512" aria-hidden="true"></canvas>
+                <div class="divider" role="slider" tabindex="0" aria-label="Resection line marking, percentage of original video shown" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="50% original video, 50% recreated view">
+                  <span class="original tag" aria-hidden="true">Original video</span>
+                  <span class="replay tag" aria-hidden="true">Recreated view</span>
+                  <span class="line" aria-hidden="true"><span class="handle"><svg class="icon" aria-hidden="true"><use href="#split"/></svg></span></span>
+                </div>
+              </div>
+              <div class="controls">
+                <button class="toggle" type="button" aria-label="Play"><svg class="icon" aria-hidden="true"><use href="#play"/></svg><svg class="icon" aria-hidden="true"><use href="#pause"/></svg></button>
+                <span class="time position" aria-hidden="true">0:00</span>
+                <input class="progress" type="range" step="0.01" min="0" max="5" value="0" aria-label="Video time">
+                <span class="time duration" aria-hidden="true">0:05</span>
+                <button class="expand" type="button" aria-label="Enter full screen"><svg class="icon" aria-hidden="true"><use href="#expand"/></svg><svg class="icon" aria-hidden="true"><use href="#shrink"/></svg></button>
+              </div>
+            </div>
+          </article>
+          <article class="case" aria-labelledby="case-6">
+            <h3 id="case-6">Drain placement</h3>
+            <div class="player pair" data-label="Drain placement">
+              <div class="media">
+                <video src="assets/cases/drain.mp4" poster="assets/cases/drain.jpg" width="1280" height="512" muted loop playsinline controls preload="none" disablepictureinpicture disableremoteplayback aria-label="Drain placement, original video and recreated view"></video>
+                <canvas width="640" height="512" aria-hidden="true"></canvas>
+                <div class="divider" role="slider" tabindex="0" aria-label="Drain placement, percentage of original video shown" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="50% original video, 50% recreated view">
+                  <span class="original tag" aria-hidden="true">Original video</span>
+                  <span class="replay tag" aria-hidden="true">Recreated view</span>
+                  <span class="line" aria-hidden="true"><span class="handle"><svg class="icon" aria-hidden="true"><use href="#split"/></svg></span></span>
+                </div>
+              </div>
+              <div class="controls">
+                <button class="toggle" type="button" aria-label="Play"><svg class="icon" aria-hidden="true"><use href="#play"/></svg><svg class="icon" aria-hidden="true"><use href="#pause"/></svg></button>
+                <span class="time position" aria-hidden="true">0:00</span>
+                <input class="progress" type="range" step="0.01" min="0" max="5" value="0" aria-label="Video time">
+                <span class="time duration" aria-hidden="true">0:05</span>
+                <button class="expand" type="button" aria-label="Enter full screen"><svg class="icon" aria-hidden="true"><use href="#expand"/></svg><svg class="icon" aria-hidden="true"><use href="#shrink"/></svg></button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer id="contact">
+    <div class="content">
+      <h2>Contact</h2>
+        <div class="contacts">
+          <a href="mailto:luxiankai@sdu.edu.cn">Xiankai Lu</a>
+          <a href="mailto:haozhenren@njglyy.com">Haozhen Ren</a>
+          <a href="mailto:jinglinwang@njglyy.com">Jinglin Wang</a>
+          <a href="mailto:wenguanwang@zju.edu.cn">Wenguan Wang</a>
+        </div>
+    </div>
+  </footer>
+</body>
+</html>

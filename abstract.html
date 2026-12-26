@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Abstract · Making Hidden Anatomy Reviewable: De-occluded Replay of Laparoscopic Procedures</title>
+  <meta name="theme-color" content="#0a202b">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="paper">
+  <main>
+    <div class="paper-head">
+      <div class="heading">
+        <a class="return" href="./index.html"><span aria-hidden="true">←</span> Back to project</a>
+        <h1>Making Hidden Anatomy <em>Reviewable</em><span class="punct">:</span>
+          <span class="subtitle">De-occluded Replay of Laparoscopic Procedures</span>
+        </h1>
+        <div class="authors" aria-label="Authors">
+          <div>
+            <span>Jianzhe Gao<sup>1,†</sup></span>
+            <span>Yian Wang<sup>2,†</sup></span>
+            <span>Yue Hou<sup>2</sup></span>
+            <span>Liulei Li<sup>1</sup></span>
+            <span>Yujia Wang<sup>3</sup></span>
+          </div>
+          <div>
+            <span>Xiankai Lu<sup>2,*</sup></span>
+            <span>Haozhen Ren<sup>4,*</sup></span>
+            <span>Jinglin Wang<sup>4,*</sup></span>
+            <span>Wenguan Wang<sup>1,*</sup></span>
+          </div>
+        </div>
+        <div class="affiliations" aria-label="Affiliations">
+          <div>
+            <span title="The State Key Lab of Brain-Machine Intelligence, Zhejiang University, Hangzhou 310058, Zhejiang, China"><sup>1</sup>Zhejiang University</span>
+            <span title="School of Software, Shandong University, Jinan 250101, Shandong, China"><sup>2</sup>Shandong University</span>
+          </div>
+          <div>
+            <span title="Zhejiang Sci-Tech University, Hangzhou 310018, Zhejiang, China"><sup>3</sup>Zhejiang Sci-Tech University</span>
+            <span title="Division of Hepatobiliary and Transplantation Surgery, Department of General Surgery, Nanjing Drum Tower Hospital, Affiliated Hospital of Medical School, Nanjing University, Nanjing 210008, Jiangsu, China"><sup>4</sup>Nanjing University</span>
+          </div>
+        </div>
+        <div class="notes"><span><sup>†</sup>These authors contributed equally.</span><span><sup>*</sup>Corresponding authors.</span></div>
+      </div>
+    </div>
+    <article class="abstract">
+      <h2>Abstract</h2>
+      <p>Surgical skill is associated with postoperative outcomes, and operative videos provide a basis for skill assessment and surgical training. In laparoscopic recordings, however, surgical instruments frequently obscure the tissue being manipulated, limiting the assessment of tissue handling and anatomical exposure. Here we present <strong>LaparoReplay</strong>, a method for generating continuous, de-occluded anatomical replays synchronized with the original recordings. <strong>LaparoReplay</strong> integrates tissue observations across time within a shared deformable three-dimensional Gaussian field using a motion-separated Gaussian memory. We also establish <strong>LaparoStream</strong>, comprising 82 continuous 120 s laparoscopic sequences with 295,200 densely annotated frames, spanning six hepatobiliary operative activities and supporting five surgical video analysis tasks. <strong>LaparoReplay</strong> generated complete anatomical replays for the first 60 s of all 82 sequences. Across seven parent sequences, continuous reconstruction reduced the median proportion of occlusion events exhibiting visible reconstruction defects from 83.3% to 33.3% compared with independent short-clip reconstruction using the same method. Recovered tissue showed agreement with withheld unobstructed reference images under controlled occlusion and retained identifiable anatomical features under natural occlusion. In blinded comparisons with concatenated EndoGaussian reconstructions, 50 physicians rated <strong>LaparoReplay</strong> more favourably for visual clarity and structural credibility and for temporal stability and motion naturalness. In a two-stage postoperative study (1,500 paired assessments), the proportion of ratings indicating limited anatomical visibility fell from 72.9% with video alone to 9.3% when the same physicians reviewed the video alongside synchronized replay. By allowing recorded surgical actions to be examined alongside reconstructed anatomy, anatomical replay may extend the visual information available for surgical education, skill assessment and formative feedback.</p>
+    </article>
+  </main>
+</body>
+</html>
