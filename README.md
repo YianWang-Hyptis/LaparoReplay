@@ -33,7 +33,7 @@ Prepare each sequence at 640 × 512 and 30 fps. Number frames consecutively from
 └── poses_bounds.npy
 ```
 
-With instance masks in `instances/`, you can hide individual instruments by ID during [replay](replay/api.py).
+Use 8-bit grayscale PNGs for depth and binary masks (0 = tissue, 255 = excluded). With instance masks in `instances/`, you can hide individual instruments by ID during [replay](replay/api.py).
 
 ## Training
 
@@ -48,6 +48,8 @@ Add `--viewer` and open the URL printed in the terminal to watch training in you
 ```bash
 python render.py -m /output
 ```
+
+Add `--benchmark` to measure rendering speed.
 
 ## Evaluation
 

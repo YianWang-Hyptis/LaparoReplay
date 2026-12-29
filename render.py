@@ -48,7 +48,7 @@ def benchmark(views, scene, repeats=20):
     return len(views) * repeats / (perf_counter() - start)
 
 
-def render_set(model_path, name, iteration, views, scene):
+def render_set(model_path, name, iteration, views, scene, *, measure_fps=False):
     root = Path(model_path) / name / f"ours_{iteration}"
     for folder in ("renders", "depth", "gt", "gt_depth", "masks"):
         (root / folder).mkdir(parents=True, exist_ok=True)
@@ -68,7 +68,7 @@ def render_set(model_path, name, iteration, views, scene):
             write_depth(root / "gt_depth" / frame, view.original_depth)
             video.append_data(video_frame(rgb))
             reference.append_data(video_frame(gt))
-    if name == "video":
+    if measure_fps:
         fps = benchmark(views, scene)
         print("FPS:", fps)
         return fps
@@ -86,7 +86,12 @@ def render_sets(dataset, iteration, options):
         render_set(dataset.model_path, "test", iteration, cameras.format_infos("test"), scene)
     if not options.skip_video:
         return render_set(
-            dataset.model_path, "video", iteration, cameras.format_infos("video"), scene
+            dataset.model_path,
+            "video",
+            iteration,
+            cameras.format_infos("video"),
+            scene,
+            measure_fps=options.benchmark,
         )
 
 
@@ -102,11 +107,14 @@ def main():
     parser.add_argument("--skip_test", action="store_true")
     parser.add_argument("--skip_video", action="store_true")
     parser.add_argument("--test-only", "--test_only", action="store_true")
+    parser.add_argument("--benchmark", action="store_true", help="Measure FPS over 20 video passes")
     options = parser.parse_args()
     if options.test_only:
         if options.include_train or options.skip_test:
             parser.error("--test-only cannot include TRAIN or skip TEST")
         options.skip_video = True
+    if options.benchmark and options.skip_video:
+        parser.error("--benchmark requires the video split")
     if options.skip_test and options.skip_video and not options.include_train:
         parser.error("Select at least one split to render")
     dataset, _, _, _, config = restore(options.model_path)

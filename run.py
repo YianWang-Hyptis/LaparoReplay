@@ -12,8 +12,11 @@ def main():
     parser.add_argument("-m", "--model_path", required=True)
     parser.add_argument("--test-only", "--test_only", action="store_true")
     parser.add_argument("--disable_temporal_metrics", action="store_true")
+    parser.add_argument("--benchmark", action="store_true", help="Measure full-video rendering FPS")
     viewer_options(parser)
     args = parser.parse_args()
+    if args.test_only and args.benchmark:
+        parser.error("--benchmark requires the video split")
     root = Path(__file__).resolve().parent
     if not args.test_only and not args.disable_temporal_metrics:
         weights = root / "submodules/RAFT/pretrained/raft-things.pth"
@@ -37,6 +40,8 @@ def main():
                 ]
         elif args.test_only:
             command.append("--test-only")
+        elif script == "render.py" and args.benchmark:
+            command.append("--benchmark")
         elif script == "metrics.py" and args.disable_temporal_metrics:
             command.append("--disable_temporal_metrics")
         subprocess.run(command, check=True)

@@ -8,7 +8,7 @@ import sys
 
 from replay.runtime import configure_training, setup
 from replay.settings import configure, unpack
-from replay.instances import index_instances, stage
+from replay.instances import binary, index_instances, stage
 from replay.viewer import options as viewer_options, preview
 
 
@@ -37,6 +37,19 @@ def inventory(source):
     poses = np.load(source / "poses_bounds.npy", allow_pickle=False)
     if poses.shape != (len(keys), 17) or not np.isfinite(poses).all():
         raise ValueError("Expected one finite 17-column pose per frame")
+    cameras = poses[:, :15].reshape(-1, 3, 5).astype(np.float64)
+    intrinsics = cameras[:, :, 4]
+    if (
+        tuple(intrinsics[0, :2]) != (512, 640)
+        or intrinsics[0, 2] <= 0
+        or not np.allclose(intrinsics, intrinsics[0])
+    ):
+        raise ValueError("Expected constant 640 x 512 intrinsics with positive focal length")
+    rotations = cameras[:, :, :3]
+    if not np.allclose(rotations.transpose(0, 2, 1) @ rotations, np.eye(3), atol=1e-5) or (
+        np.abs(np.linalg.det(rotations) - 1) > 1e-5
+    ).any():
+        raise ValueError("Expected a valid camera rotation in every pose")
     start = int(keys[0][6:])
     if start % 8 == 1 or any(int(k[6:]) != i for i, k in enumerate(keys, start)):
         raise ValueError(
@@ -45,6 +58,22 @@ def inventory(source):
     if (source / "instances").exists():
         groups["instances"] = index_instances(source / "instances", keys)
     return groups
+
+
+def check_images(files):
+    from PIL import Image
+
+    for channel, mode in (("images", "RGB"), ("depth", "L")):
+        for path in files[channel]:
+            with Image.open(path) as image:
+                if image.format != "PNG" or image.mode != mode or image.size != (640, 512):
+                    raise ValueError(f"Expected a 640 x 512 {mode} PNG: {path}")
+                image.load()
+                if channel == "depth" and image.getbbox() is None:
+                    raise ValueError(f"Empty depth map: {path}")
+    if "instances" not in files:
+        for path in files["masks"]:
+            binary(path)
 
 
 def prepare(source, output, files):
@@ -75,6 +104,7 @@ def main():
     files = inventory(source)
     config = configure(len(files["images"]))
     if args.dry_run:
+        check_images(files)
         if "instances" in files:
             config["instances"] = stage(files)
         print(json.dumps(config, indent=2))

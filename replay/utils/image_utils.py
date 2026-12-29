@@ -129,7 +129,9 @@ def compute_pair_flow_metrics(
         dot = (flow_pred * flow_gt).sum(dim=1, keepdim=True)
         denom = pred_mag * gt_mag + eps
         cos_map = dot / denom
-        valid_dir_mask = valid_mask * (gt_mag > 1e-06).float()
+        # A stationary reference has no direction. Test it before numerical stabilization.
+        moving = _flow_magnitude(flow_gt, eps=0.0) > 1e-6
+        valid_dir_mask = valid_mask * moving.float()
         if valid_dir_mask.sum() < min_pixels:
             dir_cos = None
         else:

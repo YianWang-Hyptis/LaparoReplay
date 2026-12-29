@@ -68,17 +68,18 @@ def read_mask_tensor(path, device="cpu"):
 
 def compute_single_frame_metrics(render, gt, mask, eval_device="cuda:0"):
     tissue = (mask.to(eval_device) > 0.5).float()
-    if tissue.sum() <= 10:
-        return dict.fromkeys(("PSNR*", "LPIPS", "SSIM", "PSNR"))
     render = render.to(eval_device)
     gt = gt.to(eval_device)
+    full_psnr = metric_to_float(psnr(render, gt))
+    if tissue.sum() <= 10:
+        return {"PSNR*": None, "LPIPS": None, "SSIM": None, "PSNR": full_psnr}
     masked = render * tissue
     reference = gt * tissue
     return {
         "PSNR*": metric_to_float(psnr(render, gt, tissue)),
         "LPIPS": metric_to_float(cal_lpips(masked, reference, device=eval_device)),
         "SSIM": metric_to_float(ssim(masked, reference)),
-        "PSNR": metric_to_float(psnr(masked, reference)),
+        "PSNR": full_psnr,
     }
 
 
@@ -161,7 +162,7 @@ def evaluate(root, args, raft):
             values = [p[key] for p in pairs.values()]
             summary[key] = safe_mean(values)
             summary[key + "_valid"] = sum(x is not None for x in values)
-    destination = root / "test_metrics" if args.test_only else root
+    destination = root if raft else root / "test_metrics"
     save(destination / "results.json", method, summary)
     save(destination / "per_view.json", method, views)
     print(
