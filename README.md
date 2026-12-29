@@ -41,7 +41,7 @@ To hide instrument 1, add its masks to `instances/` before training and pass `hi
 python train.py -s /data -m /output
 ```
 
-Add `--viewer` and paste the full URL after `Preview:` into your browser. For remote training, forward port `8765` over SSH first.
+Add `--viewer` and open the full URL after `Preview:` in your browser. Over SSH, forward port `8765` first.
 
 ## Rendering
 
@@ -67,6 +67,6 @@ For test views only, add `--test-only` to both `render.py` and `metrics.py`, or 
 
 ## Acknowledgements
 
-We are grateful to the authors of [3DGS](https://github.com/graphdeco-inria/gaussian-splatting) and [4DGS](https://github.com/hustvl/4DGaussians) for sharing the foundations of Gaussian scene reconstruction. We built our surgical reconstruction pipeline on [EndoGaussian](https://github.com/CUHK-AIM-Group/EndoGaussian) and adapted the temporal basis representation from [Deform3DGS](https://github.com/jinlab-imvr/Deform3DGS).
+We thank the authors of [3DGS](https://github.com/graphdeco-inria/gaussian-splatting) and [4DGS](https://github.com/hustvl/4DGaussians) for their foundational work on Gaussian splatting. Our pipeline builds on [EndoGaussian](https://github.com/CUHK-AIM-Group/EndoGaussian) and adapts the temporal basis representation from [Deform3DGS](https://github.com/jinlab-imvr/Deform3DGS).
 
 We also thank the teams behind [SAM 2](https://github.com/facebookresearch/sam2), [Depth Anything V2](https://github.com/DepthAnything/Depth-Anything-V2) and [COLMAP](https://github.com/colmap/colmap) for making their data preparation tools available, and the authors of [RAFT](https://github.com/princeton-vl/RAFT) and [LPIPS](https://github.com/richzhang/PerceptualSimilarity) for the implementations we use in evaluation. See [source credits](NOTICE.md) for the rendering and geometry libraries.
