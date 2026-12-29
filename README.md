@@ -27,13 +27,13 @@ Prepare each sequence at 640 × 512 and 30 fps. Number frames consecutively from
 ```text
 /data/
 ├── images/frame-000000.png
-├── masks/frame-000000.mask.png
-├── depth/frame_000000_depth.png
+├── masks/frame-000000.mask.png           # 8-bit grayscale, 0 = tissue, 255 = excluded
+├── depth/frame_000000_depth.png          # 8-bit grayscale
 ├── instances/frame-000000.obj1.mask.png  # optional
 └── poses_bounds.npy
 ```
 
-Use 8-bit grayscale PNGs for depth and binary masks (0 = tissue, 255 = excluded). With instance masks in `instances/`, you can hide individual instruments by ID during [replay](replay/api.py).
+To hide instrument 1, add its masks to `instances/` before training and pass `hide=[1]` to [`Replay.render()`](replay/api.py).
 
 ## Training
 
@@ -41,7 +41,7 @@ Use 8-bit grayscale PNGs for depth and binary masks (0 = tissue, 255 = excluded)
 python train.py -s /data -m /output
 ```
 
-Add `--viewer` and open the URL printed in the terminal to watch training in your browser.
+Add `--viewer` and paste the full URL after `Preview:` into your browser. For remote training, forward port `8765` over SSH first.
 
 ## Rendering
 
